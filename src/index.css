@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  --color-crimson: #c8283f;
+  --color-crimson-bright: #e03a52;
+  --color-crimson-deep: #7f1426;
+  --color-parchment: #f4ebd9;
+  --color-parchment-light: #fbf6ec;
+  --color-parchment-aged: #dfd0b4;
+  --color-ink: #1e191c;
+  --color-ink-muted: #5a4f55;
+  --color-night: #120f14;
+  --color-night-elevated: #1b161e;
+  --color-night-border: #2f2633;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-night);
+    color: var(--color-parchment-light);
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  /* Prevent iOS zoom on inputs and keep readable 16px floor */
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+    font-size: max(1rem, 1em);
+  }
+
+  /* High-contrast accessible focus ring */
+  :focus-visible {
+    outline: 2px solid #e03a52;
+    outline-offset: 2px;
+  }
+}
+
+/* Visually hidden utility keeping elements in the accessibility tree */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Subtle candlelight radial backdrop */
+.candlelight-glow {
+  background:
+    radial-gradient(65% 55% at 20% 15%, rgba(200, 40, 63, 0.14) 0%, transparent 70%),
+    radial-gradient(55% 45% at 85% 85%, rgba(223, 208, 180, 0.08) 0%, transparent 70%),
+    var(--color-night);
+}
+
+/* Thin red-thread divider */
+.red-thread-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(200, 40, 63, 0.35) 20%,
+    rgba(224, 58, 82, 0.9) 50%,
+    rgba(200, 40, 63, 0.35) 80%,
+    transparent 100%
+  );
+}
+
+/* Deferred input validation styling */
+.auth-input:user-invalid,
+.auth-input.is-invalid {
+  border-color: #e03a52;
+  background-color: rgba(200, 40, 63, 0.08);
+}
+
+.auth-input:user-valid {
+  border-color: rgba(110, 194, 145, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
